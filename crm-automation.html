@@ -639,11 +639,31 @@ body {
     btn.disabled = true;
     btn.textContent = 'Enviando…';
 
-    setTimeout(() => {
-      document.getElementById('mainForm').classList.add('hidden');
-      document.getElementById('headline').classList.add('hidden');
-      document.getElementById('successScreen').classList.add('visible');
-    }, 900);
+   fetch('https://viniciusbelfort.app.n8n.cloud/webhook/e5af783b-a0c9-456d-9124-a79fea32bbfd', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    nome: document.getElementById('nome').value,
+    cpf: document.getElementById('cpf').value,
+    whatsapp: document.getElementById('whatsapp').value,
+    email: document.getElementById('email').value,
+    cep: document.getElementById('cep').value,
+    endereco: document.getElementById('endereco').value,
+    numero: document.getElementById('numero').value,
+    bairro: document.getElementById('bairro').value,
+    cidade: document.getElementById('cidade').value,
+    complemento: document.getElementById('complemento').value,
+    produto: document.getElementById('produto').value,
+    tipo: document.getElementById('tipo').value,
+    tamanho: document.getElementById('tamanho').value,
+    meio: document.getElementById('meio').value,
+    canal: document.getElementById('canal').value
+  })
+}).then(() => {
+  document.getElementById('mainForm').classList.add('hidden');
+  document.getElementById('headline').classList.add('hidden');
+  document.getElementById('successScreen').classList.add('visible');
+})
   }
 </script>
 </body>
